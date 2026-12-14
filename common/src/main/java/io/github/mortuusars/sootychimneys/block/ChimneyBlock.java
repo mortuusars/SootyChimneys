@@ -12,12 +12,14 @@ import io.github.mortuusars.sootychimneys.recipe.result.ChanceResult;
 import io.github.mortuusars.sootychimneys.utils.RandomOffset;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -130,8 +132,11 @@ public class ChimneyBlock extends Block implements EntityBlock {
         if (!level.isClientSide() && level.setBlock(pos, state.setValue(BLOCKED, newBlockedValue), Block.UPDATE_ALL)) {
             RandomSource random = level.getRandom();
 
-            level.playSound(null, pos, newBlockedValue ? SoundEvents.LANTERN_FALL : SoundEvents.LANTERN_HIT, SoundSource.BLOCKS,
-                  0.8f, 0.85f + random.nextFloat() * 0.05f);
+            Optional<Holder<SoundEvent>> sound = newBlockedValue
+                  ? SoundEvents.LANTERN.fallSound()
+                  : SoundEvents.LANTERN.hitSound();
+            sound.ifPresent(event ->
+                  level.playSound(null, pos, event, SoundSource.BLOCKS, 0.8f, 0.85f + random.nextFloat() * 0.05f));
 
             Vector3f particleOrigin = getType().smokeProperties().getParticleOrigin();
             for (int i = 0; i < random.nextInt(5); i++) {

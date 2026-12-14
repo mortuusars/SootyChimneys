@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec2;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +54,7 @@ public class ChimneySmokeAnimatedDrawable implements IDrawableAnimated {
     }
 
     @Override
-    public void draw(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
+    public void draw(@NonNull GuiGraphicsExtractor graphics, int xOffset, int yOffset) {
         calculateAnimationTick();
 
         for (Tuple<Vec2, Integer> particle : currentParticles) {
@@ -62,7 +63,7 @@ public class ChimneySmokeAnimatedDrawable implements IDrawableAnimated {
 
             IDrawable particleFrame = smokeParticles.get(index);
 
-            particleFrame.draw(guiGraphics, (int) (xOffset + pos.x), (int) (yOffset + pos.y));
+            particleFrame.draw(graphics, (int) (xOffset + pos.x), (int) (yOffset + pos.y));
         }
     }
 

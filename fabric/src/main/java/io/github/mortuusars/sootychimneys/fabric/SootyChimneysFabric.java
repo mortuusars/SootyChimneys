@@ -1,6 +1,7 @@
 package io.github.mortuusars.sootychimneys.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import io.github.mortuusars.sootychimneys.Config;
 import net.fabricmc.api.ModInitializer;
 
@@ -8,14 +9,13 @@ import io.github.mortuusars.sootychimneys.SootyChimneys;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.neoforged.fml.config.ModConfig;
 
 public final class SootyChimneysFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         SootyChimneys.init();
 
-        ConfigRegistry.INSTANCE.register(SootyChimneys.ID, ModConfig.Type.COMMON, Config.Common.SPEC);
+        ConfigRegistry.INSTANCE.register(SootyChimneys.ID, ModConfig.Type.SYNCED, Config.Common.SPEC);
         ConfigRegistry.INSTANCE.register(SootyChimneys.ID, ModConfig.Type.CLIENT, Config.Client.SPEC);
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {

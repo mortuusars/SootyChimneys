@@ -2,15 +2,15 @@ package io.github.mortuusars.sootychimneys.integration.jei.renderer;
 
 import com.mojang.logging.LogUtils;
 import mezz.jei.api.ingredients.IIngredientRenderer;
-import net.minecraft.client.Minecraft;
+import mezz.jei.api.ingredients.rendering.IIngredientRenderContext;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
@@ -27,11 +27,20 @@ public class ScalableItemStackRenderer implements IIngredientRenderer<ItemStack>
         this.zScale = scale;
     }
 
+    @SuppressWarnings("removal")
     @Override
     public void render(@NonNull GuiGraphicsExtractor graphics, ItemStack ingredient) {
+        // marked for removal but forced to implement it
+    }
+
+    @Override
+    public void render(@NonNull GuiGraphicsExtractor graphics, ItemStack ingredient, int posX, int posY, @NonNull IIngredientRenderContext context) {
         if (ingredient != null) {
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(posX, posY);
             graphics.pose().scale(xScale, yScale);
             graphics.item(ingredient, 0, 0);
+            graphics.pose().popMatrix();
         }
     }
 
@@ -46,9 +55,8 @@ public class ScalableItemStackRenderer implements IIngredientRenderer<ItemStack>
     }
 
     @Override
-    public @NotNull List<Component> getTooltip(ItemStack ingredient, @NonNull TooltipFlag tooltipFlag) {
-        Minecraft minecraft = Minecraft.getInstance();
-        Player player = minecraft.player;
+    public @NonNull List<Component> getTooltip(ItemStack ingredient, Item.@NonNull TooltipContext tooltipContext,
+                                               @Nullable Player player, @NonNull TooltipFlag tooltipFlag) {
         try {
             return ingredient.getTooltipLines(Item.TooltipContext.of(Objects.requireNonNull(player).level()), player, tooltipFlag);
         } catch (Exception e) {

@@ -86,7 +86,7 @@ public class RecipesDatagen extends RecipeProvider {
         shaped(RecipeCategory.DECORATIONS, SootyChimneys.Items.COPPER_CHIMNEY.get())
               .define('I', Tags.Items.INGOTS_COPPER)
               .define('C', ItemTags.COALS)
-              .define('B', Tags.Items.STORAGE_BLOCKS_COPPER)
+              .define('B', Tags.BlockItems.STORAGE_BLOCKS_COPPER.item())
               .pattern("   ")
               .pattern("I I")
               .pattern("BCB")

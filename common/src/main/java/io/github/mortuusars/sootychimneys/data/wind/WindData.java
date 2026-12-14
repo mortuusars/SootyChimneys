@@ -29,7 +29,7 @@ public class WindData {
 
     public void update(double addDegrees, float addStrength) {
         angleDegrees = (angleDegrees + addDegrees) % 360d;
-        strength = Mth.clamp(strength + addStrength, 0.0f, 1.0f);
+        strength = Math.clamp(strength + addStrength, 0.0f, 1.0f);
 
         double angleRadians = getAngleInRadians();
         xCoordinate = Math.cos(angleRadians);

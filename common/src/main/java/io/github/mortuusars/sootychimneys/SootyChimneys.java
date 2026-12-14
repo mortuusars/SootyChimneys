@@ -1,18 +1,15 @@
 package io.github.mortuusars.sootychimneys;
 
+import io.github.mortuusars.mortaar.Register;
 import io.github.mortuusars.mortaar.Registrar;
 import io.github.mortuusars.sootychimneys.block.ChimneyBlock;
 import io.github.mortuusars.sootychimneys.block.ChimneyBlockEntity;
 import io.github.mortuusars.sootychimneys.data.Chimney;
 import io.github.mortuusars.sootychimneys.data.ChimneyTypes;
 import io.github.mortuusars.sootychimneys.recipe.SootScrapingRecipe;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.stats.Stat;
 import net.minecraft.stats.StatFormatter;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
@@ -20,19 +17,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Supplier;
 
 public final class SootyChimneys {
     public static final String ID = "sootychimneys";
 
-    public static final Registrar REGISTRAR = io.github.mortuusars.mortaar.Register.registrar(ID);
+    public static final Registrar REGISTRAR = Register.registrar(ID);
 
     public static void init() {
         Blocks.init();
@@ -86,7 +81,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.BRICK_CHIMNEY)
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .sound(SoundType.DEEPSLATE_BRICKS)
+                    .sound(BlockSoundSets.DEEPSLATE_BRICKS)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.CLEAN, ChimneyTypes.BRICK));
@@ -95,7 +90,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.DIRTY_BRICK_CHIMNEY)
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .sound(SoundType.DEEPSLATE_BRICKS)
+                    .sound(BlockSoundSets.DEEPSLATE_BRICKS)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.DIRTY, ChimneyTypes.BRICK));
@@ -104,7 +99,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.COBBLESTONE_CHIMNEY)
                     .mapColor(MapColor.COLOR_GRAY)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.CLEAN, ChimneyTypes.COBBLESTONE));
@@ -113,7 +108,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.DIRTY_COBBLESTONE_CHIMNEY)
                     .mapColor(MapColor.COLOR_GRAY)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.DIRTY, ChimneyTypes.COBBLESTONE));
@@ -122,7 +117,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.STONE_BRICK_CHIMNEY)
                     .mapColor(MapColor.COLOR_GRAY)
-                    .sound(SoundType.BASALT)
+                    .sound(BlockSoundSets.BASALT)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.CLEAN, ChimneyTypes.STONE_BRICK));
@@ -131,7 +126,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.DIRTY_STONE_BRICK_CHIMNEY)
                     .mapColor(MapColor.COLOR_GRAY)
-                    .sound(SoundType.BASALT)
+                    .sound(BlockSoundSets.BASALT)
                     .strength(2f, 2f)
                     .destroyTime(2f)
                     .requiresCorrectToolForDrops(), Chimney.State.DIRTY, ChimneyTypes.STONE_BRICK));
@@ -140,7 +135,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.MUD_BRICK_CHIMNEY)
                     .mapColor(MapColor.COLOR_BROWN)
-                    .sound(SoundType.MUD_BRICKS)
+                    .sound(BlockSoundSets.MUD_BRICKS)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.CLEAN, ChimneyTypes.MUD_BRICK));
@@ -149,7 +144,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.DIRTY_MUD_BRICK_CHIMNEY)
                     .mapColor(MapColor.COLOR_BROWN)
-                    .sound(SoundType.MUD_BRICKS)
+                    .sound(BlockSoundSets.MUD_BRICKS)
                     .strength(2f, 2f)
                     .destroyTime(2f)
                     .requiresCorrectToolForDrops(), Chimney.State.DIRTY, ChimneyTypes.MUD_BRICK));
@@ -158,7 +153,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.IRON_CHIMNEY)
                     .mapColor(MapColor.COLOR_GRAY)
-                    .sound(SoundType.METAL)
+                    .sound(BlockSoundSets.METAL)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.CLEAN, ChimneyTypes.IRON));
@@ -167,7 +162,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.DIRTY_IRON_CHIMNEY)
                     .mapColor(MapColor.COLOR_GRAY)
-                    .sound(SoundType.METAL)
+                    .sound(BlockSoundSets.METAL)
                     .strength(2f, 2f)
                     .destroyTime(2f)
                     .requiresCorrectToolForDrops(), Chimney.State.DIRTY, ChimneyTypes.IRON));
@@ -176,7 +171,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.COPPER_CHIMNEY)
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .sound(SoundType.COPPER)
+                    .sound(BlockSoundSets.COPPER)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.CLEAN, ChimneyTypes.COPPER));
@@ -185,7 +180,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.DIRTY_COPPER_CHIMNEY)
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .sound(SoundType.COPPER)
+                    .sound(BlockSoundSets.COPPER)
                     .strength(2f, 2f)
                     .destroyTime(2f)
                     .requiresCorrectToolForDrops(), Chimney.State.DIRTY, ChimneyTypes.COPPER));
@@ -194,7 +189,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.TERRACOTTA_CHIMNEY)
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .sound(SoundType.DRIPSTONE_BLOCK)
+                    .sound(BlockSoundSets.DRIPSTONE_BLOCK)
                     .strength(2f, 2f)
                     .destroyTime(2.2f)
                     .requiresCorrectToolForDrops(), Chimney.State.CLEAN, ChimneyTypes.TERRACOTTA));
@@ -203,7 +198,7 @@ public final class SootyChimneys {
               () -> new ChimneyBlock(BlockBehaviour.Properties.of()
                     .setId(BlockIds.DIRTY_TERRACOTTA_CHIMNEY)
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .sound(SoundType.DRIPSTONE_BLOCK)
+                    .sound(BlockSoundSets.DRIPSTONE_BLOCK)
                     .strength(2f, 2f)
                     .destroyTime(2f)
                     .requiresCorrectToolForDrops(), Chimney.State.DIRTY, ChimneyTypes.TERRACOTTA));
